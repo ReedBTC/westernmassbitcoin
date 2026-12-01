@@ -1,186 +1,330 @@
 {
   "tracks": [
     {
-      "title": "Om Namah Shivai",
-      "artist": "Dahzen",
-      "album": "Omkar's Voice Novice and the Seven Salutations",
-      "art": "https://d12wklypp119aj.cloudfront.net/image/1f2aeedf-f22e-4656-9411-f504ef31bbe6.jpg",
-      "audio": "https://op3.dev/e,pg=5afb8f0f-f6b2-5c7d-9406-55a8660fbab2/https://d12wklypp119aj.cloudfront.net/track/96804293-b28d-4253-b954-3f345228b95e.mp3",
-      "duration": "00:03:56",
-      "feedUrl": "https://wavlake.com/feed/music/1f2aeedf-f22e-4656-9411-f504ef31bbe6",
-      "feedGuid": "5afb8f0f-f6b2-5c7d-9406-55a8660fbab2",
-      "itemGuid": "96804293-b28d-4253-b954-3f345228b95e",
+      "title": "No Way Back",
+      "artist": "Middle Season",
+      "album": "No Way Back - Single",
+      "art": "https://www.doerfelverse.com/artists/middleseason/no-way-back.jpg",
+      "audio": "https://www.doerfelverse.com/artists/middleseason/no-way-back.mp3",
+      "duration": "221",
+      "feedUrl": "https://www.doerfelverse.com/artists/middleseason/no-way-back-single.xml",
+      "feedGuid": "0bc8103c-7e22-5a59-b152-04af80746b49",
+      "itemGuid": "b93c4a1f-5c84-482c-9ac3-b841405c20b0",
       "valueLevel": "item",
       "recipients": [
         {
-          "name": "Dahzen via Wavlake",
+          "name": "Middle Season",
+          "type": "node",
+          "address": "03b6f613e88bd874177c28c6ad83b3baba43c4c656f56be1f8df84669556054b79",
+          "split": 90.0,
+          "fee": false,
+          "customKey": "906608",
+          "customValue": "01h4XlHtbf6uDlRYEcHnlR"
+        },
+        {
+          "name": "Sovereign Feeds",
+          "type": "node",
+          "address": "035ad2c954e264004986da2d9499e1732e5175e1dcef2453c921c6cdcc3536e9d8",
+          "split": 5.0,
+          "fee": true
+        },
+        {
+          "name": "DV Media",
+          "type": "node",
+          "address": "031ce2f133b570edf1c776e571e27d22a715dc6ea73956f0e79f4272d81d9dc0d5",
+          "split": 10.0,
+          "fee": false,
+          "customKey": "696969",
+          "customValue": "13"
+        }
+      ]
+    },
+    {
+      "title": "Yellowhammer",
+      "artist": "The Trusted",
+      "album": "The Trusted - New2Demu",
+      "art": "https://assets.podhome.fm/048aea8e-476d-4dd2-675c-08ddd589f1dd/638901932788725053Trusted%20Album%20Covers%20-%20Yellowhammer%2023.jpg",
+      "audio": "https://op3.dev/e/serve.podhome.fm/episode/048aea8e-476d-4dd2-675c-08ddd589f1dd/6389019306767115706fe2f866-8aa7-466e-bddc-cc1b698f723b.mp3",
+      "duration": "00:03:47",
+      "feedUrl": "https://serve.podhome.fm/rss/6c047b0d-3d30-4eb7-894c-82fdd40d7e33",
+      "feedGuid": "6c047b0d-3d30-4eb7-894c-82fdd40d7e33",
+      "itemGuid": "6fe2f866-8aa7-466e-bddc-cc1b698f723b",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "reflex.livewire.io",
+          "type": "node",
+          "address": "03a2cb3058309f7a0355b9583fc4347d82b251ee94997aec4d4e5573b181a49657",
+          "split": 5.0,
+          "fee": false,
+          "customKey": "696969",
+          "customValue": "x3VXZtbcfIBVLIUqzWKV"
+        },
+        {
+          "name": "thetrustedband@fountain.fm",
+          "type": "lnaddress",
+          "address": "thetrustedband@fountain.fm",
+          "split": 85.0,
+          "fee": false
+        },
+        {
+          "name": "bit_ish@fountain.fm",
+          "type": "lnaddress",
+          "address": "bit_ish@fountain.fm",
+          "split": 15.0,
+          "fee": false
+        }
+      ]
+    },
+    {
+      "title": "Smokestacks",
+      "artist": "Herbivore",
+      "album": "Smokestacks",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/328f61b9-20b1-4338-9e2a-b437abc39f7b.jpg",
+      "audio": "https://op3.dev/e,pg=dea01a9d-a024-5b13-84aa-b157304cd3bc/https://d12wklypp119aj.cloudfront.net/track/52007112-2772-42f9-957a-a93eaeedb222.mp3",
+      "duration": "00:03:21",
+      "feedUrl": "https://wavlake.com/feed/music/328f61b9-20b1-4338-9e2a-b437abc39f7b",
+      "feedGuid": "dea01a9d-a024-5b13-84aa-b157304cd3bc",
+      "itemGuid": "52007112-2772-42f9-957a-a93eaeedb222",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Herbivore via Wavlake",
           "type": "node",
           "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
           "split": 100.0,
           "fee": false,
           "customKey": "16180339",
-          "customValue": "96804293-b28d-4253-b954-3f345228b95e"
+          "customValue": "52007112-2772-42f9-957a-a93eaeedb222"
         }
       ]
     },
     {
-      "title": "Fly High Luna Sky (Bonus Hour Meditative Track)",
-      "artist": "ICT - DJ Lexo",
-      "album": "Somehow I'll Remember (Preflight Air Flow)",
-      "art": "https://d12wklypp119aj.cloudfront.net/image/057dadaf-5d20-46ab-a971-8e9c3721a453.jpg",
-      "audio": "https://op3.dev/e,pg=09c89f54-3f32-5dd9-b6bd-f01375c7d883/https://d12wklypp119aj.cloudfront.net/track/145e15fc-5791-4753-a6b3-4ea7d209521e.mp3",
-      "duration": "01:02:29",
-      "feedUrl": "https://wavlake.com/feed/music/057dadaf-5d20-46ab-a971-8e9c3721a453",
-      "feedGuid": "09c89f54-3f32-5dd9-b6bd-f01375c7d883",
-      "itemGuid": "145e15fc-5791-4753-a6b3-4ea7d209521e",
+      "title": "It's Christmastime Again!",
+      "artist": "HeyCitizen",
+      "album": "The Heycitizen Experience",
+      "art": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/ChristmasTimeAgain.jpg",
+      "audio": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/ChristmasTimeAgain.mp3",
+      "duration": "00:03:43",
+      "feedUrl": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/the_heycitizen_experience.xml",
+      "feedGuid": "a2d2e313-9cbd-5169-b89c-ab07b33ecc33",
+      "itemGuid": "1c8b3ce3-45b6-4f7e-b5d6-10568e3328e4",
       "valueLevel": "item",
       "recipients": [
         {
-          "name": "ICT - DJ Lexo via Wavlake",
-          "type": "node",
-          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
-          "split": 100.0,
-          "fee": false,
-          "customKey": "16180339",
-          "customValue": "145e15fc-5791-4753-a6b3-4ea7d209521e"
-        }
-      ]
-    },
-    {
-      "title": "Preflight Air Flow, Go!",
-      "artist": "ICT - DJ Lexo",
-      "album": "Somehow I'll Remember (Preflight Air Flow)",
-      "art": "https://d12wklypp119aj.cloudfront.net/image/057dadaf-5d20-46ab-a971-8e9c3721a453.jpg",
-      "audio": "https://op3.dev/e,pg=09c89f54-3f32-5dd9-b6bd-f01375c7d883/https://d12wklypp119aj.cloudfront.net/track/28ccc936-4fb3-45da-a8e9-9e9107ff372e.mp3",
-      "duration": "00:04:00",
-      "feedUrl": "https://wavlake.com/feed/music/057dadaf-5d20-46ab-a971-8e9c3721a453",
-      "feedGuid": "09c89f54-3f32-5dd9-b6bd-f01375c7d883",
-      "itemGuid": "28ccc936-4fb3-45da-a8e9-9e9107ff372e",
-      "valueLevel": "item",
-      "recipients": [
+          "name": "MSP 2.0",
+          "type": "lnaddress",
+          "address": "musicsideproject@getalby.com",
+          "split": 1.0,
+          "fee": false
+        },
         {
-          "name": "ICT - DJ Lexo via Wavlake",
+          "name": "HeyCitizenNode",
           "type": "node",
-          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
-          "split": 100.0,
-          "fee": false,
-          "customKey": "16180339",
-          "customValue": "28ccc936-4fb3-45da-a8e9-9e9107ff372e"
-        }
-      ]
-    },
-    {
-      "title": "The Prayer of St. Francis",
-      "artist": "Kevin Embleton",
-      "album": "The Prayer of St. Francis",
-      "art": "https://d12wklypp119aj.cloudfront.net/image/3d9e23b0-e723-45b9-9ec1-aa65873afdcf.jpg",
-      "audio": "https://op3.dev/e,pg=37844ae6-7303-53d2-a733-aed9585d253f/https://d12wklypp119aj.cloudfront.net/track/6baa5e31-8fc4-4960-b0d0-98303d6a6ad5.mp3",
-      "duration": "00:03:24",
-      "feedUrl": "https://wavlake.com/feed/music/3d9e23b0-e723-45b9-9ec1-aa65873afdcf",
-      "feedGuid": "37844ae6-7303-53d2-a733-aed9585d253f",
-      "itemGuid": "6baa5e31-8fc4-4960-b0d0-98303d6a6ad5",
-      "valueLevel": "item",
-      "recipients": [
+          "address": "03a524eb4f2e9f07b4cbb904f265ed21af7e46cebd8dc92eb9682dfd0d54f6349f",
+          "split": 69.0,
+          "fee": false
+        },
         {
-          "name": "Kevin Embleton via Wavlake",
+          "name": "DuhLaurienNode",
           "type": "node",
-          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
-          "split": 100.0,
-          "fee": false,
-          "customKey": "16180339",
-          "customValue": "6baa5e31-8fc4-4960-b0d0-98303d6a6ad5"
-        }
-      ]
-    },
-    {
-      "title": "Preflight Air Flow, Go",
-      "artist": "ICT - DJ Lexo",
-      "album": "Somehow I'll Remember (Preflight Air Flow)",
-      "art": "https://d12wklypp119aj.cloudfront.net/image/057dadaf-5d20-46ab-a971-8e9c3721a453.jpg",
-      "audio": "https://op3.dev/e,pg=09c89f54-3f32-5dd9-b6bd-f01375c7d883/https://d12wklypp119aj.cloudfront.net/track/cb151f53-fb7f-4914-8aa3-131221689c7e.mp3",
-      "duration": "00:04:00",
-      "feedUrl": "https://wavlake.com/feed/music/057dadaf-5d20-46ab-a971-8e9c3721a453",
-      "feedGuid": "09c89f54-3f32-5dd9-b6bd-f01375c7d883",
-      "itemGuid": "cb151f53-fb7f-4914-8aa3-131221689c7e",
-      "valueLevel": "item",
-      "recipients": [
+          "address": "0368fed1c2fc35393228091c3ed1558090bfefc2ba5f57d8e025784f7fbc705dd5",
+          "split": 15.0,
+          "fee": false
+        },
         {
-          "name": "ICT - DJ Lexo via Wavlake",
+          "name": "MaryKateUltra",
           "type": "node",
-          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
-          "split": 100.0,
-          "fee": false,
-          "customKey": "16180339",
-          "customValue": "cb151f53-fb7f-4914-8aa3-131221689c7e"
+          "address": "0325ab94e785e40877fe7421ec9a523bbb6021663dfb5c18987f40e17d5d507921",
+          "split": 15.0,
+          "fee": false
         }
       ]
     },
     {
-      "title": "Better Off",
-      "artist": "James M Carson",
-      "album": "It Starts With A Shaker...",
-      "art": "https://d12wklypp119aj.cloudfront.net/image/87ef98af-1e18-4a01-b2b6-1a897961cecd.jpg",
-      "audio": "https://op3.dev/e,pg=07075729-f3a5-55f2-b89a-02d07ab6fa81/https://d12wklypp119aj.cloudfront.net/track/ff57a9a3-9140-4583-b1ec-241fbf966977.mp3",
-      "duration": "00:04:56",
-      "feedUrl": "https://wavlake.com/feed/music/87ef98af-1e18-4a01-b2b6-1a897961cecd",
-      "feedGuid": "07075729-f3a5-55f2-b89a-02d07ab6fa81",
-      "itemGuid": "ff57a9a3-9140-4583-b1ec-241fbf966977",
-      "valueLevel": "item",
-      "recipients": [
-        {
-          "name": "James M Carson via Wavlake",
-          "type": "node",
-          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
-          "split": 100.0,
-          "fee": false,
-          "customKey": "16180339",
-          "customValue": "ff57a9a3-9140-4583-b1ec-241fbf966977"
-        }
-      ]
-    },
-    {
-      "title": "Another Full Mission Chopped & Screwed",
-      "artist": "ICT - DJ Lexo",
-      "album": "Here We Go On Another Mission",
-      "art": "https://d12wklypp119aj.cloudfront.net/image/77bae331-ba4d-44c3-b7c6-d0c24470712d.jpg",
-      "audio": "https://op3.dev/e,pg=9e692161-a884-5de9-8402-199e6dbaa3d6/https://d12wklypp119aj.cloudfront.net/track/6f6c6df6-3146-4874-b172-aac44c004e39.mp3",
-      "duration": "00:31:12",
-      "feedUrl": "https://wavlake.com/feed/music/77bae331-ba4d-44c3-b7c6-d0c24470712d",
-      "feedGuid": "9e692161-a884-5de9-8402-199e6dbaa3d6",
-      "itemGuid": "6f6c6df6-3146-4874-b172-aac44c004e39",
-      "valueLevel": "item",
-      "recipients": [
-        {
-          "name": "ICT - DJ Lexo via Wavlake",
-          "type": "node",
-          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
-          "split": 100.0,
-          "fee": false,
-          "customKey": "16180339",
-          "customValue": "6f6c6df6-3146-4874-b172-aac44c004e39"
-        }
-      ]
-    },
-    {
-      "title": "Trippy Nights",
-      "artist": "ICT - DJ Lexo",
-      "album": "Airbrush Mixed ArtMusic",
-      "art": "https://d12wklypp119aj.cloudfront.net/image/4a0d784f-70bd-4cba-bc39-cd6a498dfa2a.jpg",
-      "audio": "https://op3.dev/e,pg=c9539af3-5564-51c1-93ea-8cbbcfbc2a3b/https://d12wklypp119aj.cloudfront.net/track/02bb8849-2804-444b-b970-1a53ec62782c.mp3",
+      "title": "Leave No Traces",
+      "artist": "Jawbone",
+      "album": "Jawbone",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/adace4b8-07e2-4235-8a19-109460ee9e0a.jpg",
+      "audio": "https://op3.dev/e,pg=6782774c-17e1-5f60-821f-93a9d5296da7/https://d12wklypp119aj.cloudfront.net/track/ff5a733d-3d01-4d33-b481-04fe3406c204.mp3",
       "duration": "00:04:29",
-      "feedUrl": "https://wavlake.com/feed/music/4a0d784f-70bd-4cba-bc39-cd6a498dfa2a",
-      "feedGuid": "c9539af3-5564-51c1-93ea-8cbbcfbc2a3b",
-      "itemGuid": "02bb8849-2804-444b-b970-1a53ec62782c",
+      "feedUrl": "https://www.wavlake.com/feed/adace4b8-07e2-4235-8a19-109460ee9e0a",
+      "feedGuid": "6782774c-17e1-5f60-821f-93a9d5296da7",
+      "itemGuid": "ff5a733d-3d01-4d33-b481-04fe3406c204",
       "valueLevel": "item",
       "recipients": [
         {
-          "name": "ICT - DJ Lexo via Wavlake",
+          "name": "Jawbone via Wavlake",
           "type": "node",
           "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
           "split": 100.0,
           "fee": false,
           "customKey": "16180339",
-          "customValue": "02bb8849-2804-444b-b970-1a53ec62782c"
+          "customValue": "ff5a733d-3d01-4d33-b481-04fe3406c204"
+        }
+      ]
+    },
+    {
+      "title": "You Are Not",
+      "artist": "Local Zero",
+      "album": "Big Day (album)",
+      "art": "https://feeds.fountain.fm/YbqPMpZ8WyvyEbtS0rOC/items/9o6IlNpf3zPnshoY1yol/files/COVER_ART---DEFAULT---6b72fd22-b150-4246-be95-940335be2513.jpg",
+      "audio": "https://feeds.fountain.fm/YbqPMpZ8WyvyEbtS0rOC/items/9o6IlNpf3zPnshoY1yol/files/AUDIO---DEFAULT---1688c32c-2a7f-407b-a551-c68ac8c7cbd8.mp3",
+      "duration": "251",
+      "feedUrl": "https://feeds.fountain.fm/YbqPMpZ8WyvyEbtS0rOC",
+      "feedGuid": "b27c1f56-dff1-5fdd-bdee-a00e50c4c3f1",
+      "itemGuid": "2b3a10b6-ec5e-4347-9bfe-9d4ee157af9f",
+      "valueLevel": "channel",
+      "recipients": [
+        {
+          "name": "Jim Costello",
+          "type": "lnaddress",
+          "address": "jamespcostello@getalby.com",
+          "split": 90.0,
+          "fee": false
+        },
+        {
+          "name": "Fountain",
+          "type": "lnaddress",
+          "address": "boostbot@fountain.fm",
+          "split": 10.0,
+          "fee": false
+        }
+      ]
+    },
+    {
+      "title": "Fool me",
+      "artist": "Jimmy V",
+      "album": "Fool me",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/a047ea02-7c6b-4180-939d-6207ab17b9aa.jpg",
+      "audio": "https://op3.dev/e,pg=e88e5602-7105-5c7c-8b27-54513aac0ce8/https://d12wklypp119aj.cloudfront.net/track/ccc1470c-ad85-4ae8-bf3a-10d7db63c402.mp3",
+      "duration": "00:04:11",
+      "feedUrl": "https://www.wavlake.com/feed/a047ea02-7c6b-4180-939d-6207ab17b9aa",
+      "feedGuid": "e88e5602-7105-5c7c-8b27-54513aac0ce8",
+      "itemGuid": "ccc1470c-ad85-4ae8-bf3a-10d7db63c402",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Jimmy V via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "ccc1470c-ad85-4ae8-bf3a-10d7db63c402"
+        }
+      ]
+    },
+    {
+      "title": "Wheels On Fire",
+      "artist": "Homeless Moses",
+      "album": "Wheels On Fire",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/70eb4ea0-9d66-466c-8ae1-f09aec909080.jpg",
+      "audio": "https://op3.dev/e,pg=aaa9d20f-1cdc-5089-bb8f-6d4aa5370d95/https://d12wklypp119aj.cloudfront.net/track/fe7a2365-115f-4f45-b25a-00a98fdc2df1.mp3",
+      "duration": "00:06:24",
+      "feedUrl": "https://www.wavlake.com/feed/70eb4ea0-9d66-466c-8ae1-f09aec909080",
+      "feedGuid": "aaa9d20f-1cdc-5089-bb8f-6d4aa5370d95",
+      "itemGuid": "fe7a2365-115f-4f45-b25a-00a98fdc2df1",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Homeless Moses via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "fe7a2365-115f-4f45-b25a-00a98fdc2df1"
+        }
+      ]
+    },
+    {
+      "title": "Billy Keen n' I",
+      "artist": "POLANSKI",
+      "album": "Medicine",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/5165f3c1-b5c6-43d1-ba20-c7dc92913f51.jpg",
+      "audio": "https://op3.dev/e,pg=5847498b-9db5-509f-860f-3f3c3c422698/https://d12wklypp119aj.cloudfront.net/track/499ebd32-acdd-432a-896f-563051e88ec1.mp3",
+      "duration": "00:03:21",
+      "feedUrl": "https://www.wavlake.com/feed/5165f3c1-b5c6-43d1-ba20-c7dc92913f51",
+      "feedGuid": "5847498b-9db5-509f-860f-3f3c3c422698",
+      "itemGuid": "499ebd32-acdd-432a-896f-563051e88ec1",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "POLANSKI via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "499ebd32-acdd-432a-896f-563051e88ec1"
+        }
+      ]
+    },
+    {
+      "title": "Step Into the Light",
+      "artist": "Torcon 7",
+      "album": "Torcon VII",
+      "art": "https://feeds.podcastindex.org/torcon7cover.jpg",
+      "audio": "https://mp3s.podcastindex.org/Step_Into_The_Light.mp3",
+      "duration": "5:16",
+      "feedUrl": "https://feeds.podcastindex.org/Album-TourconVII.xml",
+      "feedGuid": "a94f5cc9-8c58-55fc-91fe-a324087a655b",
+      "itemGuid": "https://podcastindex.org/podcast/4148683#4",
+      "valueLevel": "channel",
+      "recipients": [
+        {
+          "name": "Torcon VII",
+          "type": "node",
+          "address": "03654d55c6bed17571938f1ba46b3b2622c52fe19faff74732eafdd16a1cbe2334",
+          "split": 25.0,
+          "fee": false
+        }
+      ]
+    },
+    {
+      "title": "Medicine",
+      "artist": "POLANSKI",
+      "album": "Medicine",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/5165f3c1-b5c6-43d1-ba20-c7dc92913f51.jpg",
+      "audio": "https://op3.dev/e,pg=5847498b-9db5-509f-860f-3f3c3c422698/https://d12wklypp119aj.cloudfront.net/track/0624efde-d0e5-4327-b67a-1773001a4693.mp3",
+      "duration": "00:04:54",
+      "feedUrl": "https://www.wavlake.com/feed/5165f3c1-b5c6-43d1-ba20-c7dc92913f51",
+      "feedGuid": "5847498b-9db5-509f-860f-3f3c3c422698",
+      "itemGuid": "0624efde-d0e5-4327-b67a-1773001a4693",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "POLANSKI via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "0624efde-d0e5-4327-b67a-1773001a4693"
+        }
+      ]
+    },
+    {
+      "title": "A Fist Full of Potash",
+      "artist": "Radon",
+      "album": "More of Their Lies",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/bcb6f427-e7f5-4ac1-88ce-3f7744eccb12.jpg",
+      "audio": "https://op3.dev/e,pg=cf2fe766-9923-5101-b57e-5f5b754c0de5/https://d12wklypp119aj.cloudfront.net/track/f86de07f-786b-41ba-8fa1-08f68567775c.mp3",
+      "duration": "00:03:39",
+      "feedUrl": "https://wavlake.com/feed/music/bcb6f427-e7f5-4ac1-88ce-3f7744eccb12",
+      "feedGuid": "cf2fe766-9923-5101-b57e-5f5b754c0de5",
+      "itemGuid": "f86de07f-786b-41ba-8fa1-08f68567775c",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Radon via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "f86de07f-786b-41ba-8fa1-08f68567775c"
         }
       ]
     }

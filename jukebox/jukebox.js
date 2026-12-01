@@ -38,7 +38,7 @@ const BOOST_RELAYS = [
   'wss://podtards.com', 'wss://relay.wavlake.com', 'wss://nostr.bitcoiner.social',
 ];
 const GRACE_MS = 30_000;        // a payment in the first 30 s of a song credits the previous song
-const FEE_RESERVE = 0.01;       // 1% kept back to cover routing fees
+const FEE_RESERVE = 0.02;       // 2% kept back to cover routing fees (several music nodes cost ~1 sat per payment)
 const POLL_MS = 20_000;         // list_transactions fallback in case a notification is missed
 const CATCHUP_MAX_MS = 15 * 60_000;
 
@@ -227,7 +227,7 @@ async function payOne(t, { r, msat }, totalMsat, pay) {
     cb.searchParams.set('amount', msat);
     if (meta.commentAllowed) cb.searchParams.set('comment', `${APP_NAME}: ${t.title}`.slice(0, meta.commentAllowed));
     const inv = await (await fetch(cb)).json();
-    if (!inv.pr) throw new Error(inv.reason || 'no invoice returned');
+    if (!inv.pr) throw new Error(inv.reason || inv.message || 'no invoice returned');
     await nwc.request('pay_invoice', { invoice: inv.pr });
     return;
   }
