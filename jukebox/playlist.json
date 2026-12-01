@@ -100,48 +100,6 @@
       ]
     },
     {
-      "title": "It's Christmastime Again!",
-      "artist": "HeyCitizen",
-      "album": "The Heycitizen Experience",
-      "art": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/ChristmasTimeAgain.jpg",
-      "audio": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/ChristmasTimeAgain.mp3",
-      "duration": "00:03:43",
-      "feedUrl": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/the_heycitizen_experience.xml",
-      "feedGuid": "a2d2e313-9cbd-5169-b89c-ab07b33ecc33",
-      "itemGuid": "1c8b3ce3-45b6-4f7e-b5d6-10568e3328e4",
-      "valueLevel": "item",
-      "recipients": [
-        {
-          "name": "MSP 2.0",
-          "type": "lnaddress",
-          "address": "musicsideproject@getalby.com",
-          "split": 1.0,
-          "fee": false
-        },
-        {
-          "name": "HeyCitizenNode",
-          "type": "node",
-          "address": "03a524eb4f2e9f07b4cbb904f265ed21af7e46cebd8dc92eb9682dfd0d54f6349f",
-          "split": 69.0,
-          "fee": false
-        },
-        {
-          "name": "DuhLaurienNode",
-          "type": "node",
-          "address": "0368fed1c2fc35393228091c3ed1558090bfefc2ba5f57d8e025784f7fbc705dd5",
-          "split": 15.0,
-          "fee": false
-        },
-        {
-          "name": "MaryKateUltra",
-          "type": "node",
-          "address": "0325ab94e785e40877fe7421ec9a523bbb6021663dfb5c18987f40e17d5d507921",
-          "split": 15.0,
-          "fee": false
-        }
-      ]
-    },
-    {
       "title": "Leave No Traces",
       "artist": "Jawbone",
       "album": "Jawbone",
@@ -325,6 +283,258 @@
           "fee": false,
           "customKey": "16180339",
           "customValue": "f86de07f-786b-41ba-8fa1-08f68567775c"
+        }
+      ]
+    },
+    {
+      "title": "It's Christmastime Again!",
+      "artist": "HeyCitizen",
+      "album": "The Heycitizen Experience",
+      "art": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/ChristmasTimeAgain.jpg",
+      "audio": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/ChristmasTimeAgain.mp3",
+      "duration": "00:03:43",
+      "feedUrl": "https://files.heycitizen.xyz/Songs/Albums/The-Heycitizen-Experience/the_heycitizen_experience.xml",
+      "feedGuid": "a2d2e313-9cbd-5169-b89c-ab07b33ecc33",
+      "itemGuid": "1c8b3ce3-45b6-4f7e-b5d6-10568e3328e4",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "MSP 2.0",
+          "type": "lnaddress",
+          "address": "musicsideproject@getalby.com",
+          "split": 1.0,
+          "fee": false
+        },
+        {
+          "name": "HeyCitizenNode",
+          "type": "node",
+          "address": "03a524eb4f2e9f07b4cbb904f265ed21af7e46cebd8dc92eb9682dfd0d54f6349f",
+          "split": 69.0,
+          "fee": false
+        },
+        {
+          "name": "DuhLaurienNode",
+          "type": "node",
+          "address": "0368fed1c2fc35393228091c3ed1558090bfefc2ba5f57d8e025784f7fbc705dd5",
+          "split": 15.0,
+          "fee": false
+        },
+        {
+          "name": "MaryKateUltra",
+          "type": "node",
+          "address": "0325ab94e785e40877fe7421ec9a523bbb6021663dfb5c18987f40e17d5d507921",
+          "split": 15.0,
+          "fee": false
+        }
+      ]
+    },
+    {
+      "title": "Auto Inter Woven Minds (single)",
+      "artist": "Longy",
+      "album": "Auto Inter Woven Minds",
+      "art": "https://headstarts.uk/msp/longy/Auto%20Inter%20Woven%20Minds/AUTO%20INTERWOVEN%20MINDS%20cover.jpg",
+      "audio": "https://headstarts.uk/msp/longy/Auto%20Inter%20Woven%20Minds/track%201/Auto%20inter%20woven%20minds.mp3",
+      "duration": "224",
+      "feedUrl": "https://headstarts.uk/msp/longy/Auto%20Inter%20Woven%20Minds/auto%20inter%20woven%20minds.xml",
+      "feedGuid": "337c3158-cd40-5011-aa2c-05f99b095b89",
+      "itemGuid": "7428694c-2a34-4863-945b-d5a3fdad5a5e",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "nmnu",
+          "type": "lnaddress",
+          "address": "nmnu@fountain.fm",
+          "split": 20.0,
+          "fee": false
+        },
+        {
+          "name": "longy",
+          "type": "lnaddress",
+          "address": "longy@fountain.fm",
+          "split": 79.0,
+          "fee": false
+        },
+        {
+          "name": "Sovereign Feeds",
+          "type": "lnaddress",
+          "address": "steven@getalby.com",
+          "split": 1.0,
+          "fee": false
+        }
+      ]
+    },
+    {
+      "title": "Chasing Dreams",
+      "artist": "Social Hijack",
+      "album": "Chasing Dreams",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/cc865f36-5d96-4f83-a0ab-a7f4ab14ec18.jpg",
+      "audio": "https://op3.dev/e,pg=71fbb301-75cf-5a8f-9af7-c6c377e409c4/https://d12wklypp119aj.cloudfront.net/track/4eb11e8f-f11e-458e-9a7c-32843d959fc7.mp3",
+      "duration": "00:04:36",
+      "feedUrl": "https://wavlake.com/feed/music/cc865f36-5d96-4f83-a0ab-a7f4ab14ec18",
+      "feedGuid": "71fbb301-75cf-5a8f-9af7-c6c377e409c4",
+      "itemGuid": "4eb11e8f-f11e-458e-9a7c-32843d959fc7",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Social Hijack via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "4eb11e8f-f11e-458e-9a7c-32843d959fc7"
+        }
+      ]
+    },
+    {
+      "title": "Careful What You wish for",
+      "artist": "Longy",
+      "album": "Bringing it all back home to you now",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/4403575a-c0b8-48df-8738-285ee6c826d7.jpg",
+      "audio": "https://op3.dev/e,pg=93e3c7fe-a851-5c4c-8955-6a04f0f44edc/https://d12wklypp119aj.cloudfront.net/track/de8a955e-8fe9-4aa5-9530-17672bc2e67b.mp3",
+      "duration": "00:04:02",
+      "feedUrl": "https://wavlake.com/feed/music/4403575a-c0b8-48df-8738-285ee6c826d7",
+      "feedGuid": "93e3c7fe-a851-5c4c-8955-6a04f0f44edc",
+      "itemGuid": "de8a955e-8fe9-4aa5-9530-17672bc2e67b",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Longy via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "de8a955e-8fe9-4aa5-9530-17672bc2e67b"
+        }
+      ]
+    },
+    {
+      "title": "Let Go (What's holding you back)",
+      "artist": "Middle Season",
+      "album": "Let Go (What's holding you back)",
+      "art": "https://www.doerfelverse.com/art/let-go-art.png",
+      "audio": "https://www.doerfelverse.com/tracks/let-go.mp3",
+      "duration": "249",
+      "feedUrl": "https://www.doerfelverse.com/feeds/middle-season-let-go.xml",
+      "feedGuid": "3074902b-b2dc-5877-bfc3-30f5df0fbe6a",
+      "itemGuid": "c59c7ffe-3847-4d55-ac27-5a1c1fbe6140",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Sovereign Feeds",
+          "type": "node",
+          "address": "035ad2c954e264004986da2d9499e1732e5175e1dcef2453c921c6cdcc3536e9d8",
+          "split": 5.0,
+          "fee": true
+        },
+        {
+          "name": "Middle Season",
+          "type": "node",
+          "address": "03b6f613e88bd874177c28c6ad83b3baba43c4c656f56be1f8df84669556054b79",
+          "split": 94.0,
+          "fee": false,
+          "customKey": "906608",
+          "customValue": "01h4XlHtbf6uDlRYEcHnlR"
+        },
+        {
+          "name": "DV Media",
+          "type": "node",
+          "address": "031ce2f133b570edf1c776e571e27d22a715dc6ea73956f0e79f4272d81d9dc0d5",
+          "split": 5.0,
+          "fee": false
+        },
+        {
+          "name": "Podcast Index",
+          "type": "node",
+          "address": "03ae9f91a0cb8ff43840e3c322c4c61f019d8c1c3cea15a25cfc425ac605e61a4a",
+          "split": 1.0,
+          "fee": false
+        }
+      ]
+    },
+    {
+      "title": "The Poet Barfly - Demo",
+      "artist": "Nate Johnivan",
+      "album": "The Poet Barfly - Demo",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/f6bbce4b-4d7a-42ba-9464-6a870b4a387e.jpg",
+      "audio": "https://op3.dev/e,pg=70456036-6a9c-5165-8fa7-84352259d602/https://d12wklypp119aj.cloudfront.net/track/ba10024a-d040-4b31-b61d-ea1fca19387d.mp3",
+      "duration": "00:03:10",
+      "feedUrl": "https://wavlake.com/feed/music/f6bbce4b-4d7a-42ba-9464-6a870b4a387e",
+      "feedGuid": "70456036-6a9c-5165-8fa7-84352259d602",
+      "itemGuid": "ba10024a-d040-4b31-b61d-ea1fca19387d",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Nate Johnivan via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "ba10024a-d040-4b31-b61d-ea1fca19387d"
+        }
+      ]
+    },
+    {
+      "title": "Inside Out",
+      "artist": "Middle Season",
+      "album": "Inside Out - Single",
+      "art": "https://www.doerfelverse.com/artists/middleseason/inside-out.jpg",
+      "audio": "https://www.doerfelverse.com/artists/middleseason/inside-out.mp3",
+      "duration": "188",
+      "feedUrl": "https://www.doerfelverse.com/artists/middleseason/inside-out.xml",
+      "feedGuid": "1dc549bf-c1ef-5a30-813f-a2918d37b38d",
+      "itemGuid": "f5f51623-49f7-4c8d-ad7a-e1bafa10bab8",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Middle Season",
+          "type": "node",
+          "address": "03b6f613e88bd874177c28c6ad83b3baba43c4c656f56be1f8df84669556054b79",
+          "split": 95.0,
+          "fee": false,
+          "customKey": "906608",
+          "customValue": "01h4XlHtbf6uDlRYEcHnlR"
+        },
+        {
+          "name": "Sovereign Feeds",
+          "type": "node",
+          "address": "035ad2c954e264004986da2d9499e1732e5175e1dcef2453c921c6cdcc3536e9d8",
+          "split": 5.0,
+          "fee": true
+        },
+        {
+          "name": "DV Media",
+          "type": "node",
+          "address": "031ce2f133b570edf1c776e571e27d22a715dc6ea73956f0e79f4272d81d9dc0d5",
+          "split": 5.0,
+          "fee": false,
+          "customKey": "696969",
+          "customValue": "13"
+        }
+      ]
+    },
+    {
+      "title": "Back from The Abyss",
+      "artist": "Longy",
+      "album": "Bringing it all back home to you now",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/4403575a-c0b8-48df-8738-285ee6c826d7.jpg",
+      "audio": "https://op3.dev/e,pg=93e3c7fe-a851-5c4c-8955-6a04f0f44edc/https://d12wklypp119aj.cloudfront.net/track/bcadf978-a42e-4062-ab95-0c73f26c46d3.mp3",
+      "duration": "00:04:29",
+      "feedUrl": "https://wavlake.com/feed/music/4403575a-c0b8-48df-8738-285ee6c826d7",
+      "feedGuid": "93e3c7fe-a851-5c4c-8955-6a04f0f44edc",
+      "itemGuid": "bcadf978-a42e-4062-ab95-0c73f26c46d3",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Longy via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "bcadf978-a42e-4062-ab95-0c73f26c46d3"
         }
       ]
     }
