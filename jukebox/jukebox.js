@@ -40,7 +40,7 @@ const BOOST_RELAYS = [
 const GRACE_MS = 30_000;        // a payment in the first 30 s of a song credits the previous song
 const FEE_RESERVE = 0.02;       // 2% kept back to cover routing fees (several music nodes cost ~1 sat per payment)
 const POLL_MS = 20_000;         // list_transactions fallback in case a notification is missed
-const CATCHUP_MAX_MS = 15 * 60_000;
+const LOOKBACK_SEC = 48 * 3600;  // older unpaid payments show in the operator panel for this long
 
 // ---------------- storage ----------------
 const store = {
@@ -117,8 +117,8 @@ class NWC {
             try { onNotification(await this.decrypt(ev)); } catch (e) { console.warn('bad notification', e); }
           },
           onclose: () => { setStatus('wallet', 'warn', 'reconnecting'); setTimeout(open, 3000); },
+          oneose: () => { if (connectedAt) setStatus('wallet', 'ok', 'connected'); },
         });
-      setStatus('wallet', 'ok', 'connected');
     };
     open();
   }
@@ -254,15 +254,26 @@ function payerInfo(tx) {
   return { comment: comment?.trim() || null, sender };
 }
 
-async function handleIncoming(tx, source) {
+/**
+ * Payments that settle while this page is connected are paid out automatically.
+ * Anything older (page closed, wallet not connected yet, a fee top-up) goes to the
+ * "Unpaid payments" list in the operator panel to be paid to a chosen song or ignored.
+ */
+const unpaid = new Map();
+
+async function handleIncoming(tx, source, chosenTrack = null) {
   const hash = tx.payment_hash;
   if (!hash || processed.has(hash)) return;
   const settledMs = (tx.settled_at || nowSec()) * 1000;
-  if (settledMs < sessionStart) return;
+  if (!chosenTrack && (connectedAt === null || settledMs < connectedAt)) {
+    if (!unpaid.has(hash)) { unpaid.set(hash, tx); renderUnpaid(); }
+    return;
+  }
   processed.add(hash);                                  // mark first so the poller and notifier can't both pay
   store.set('processed', [...processed].slice(-500));
+  unpaid.delete(hash); renderUnpaid();
 
-  const t = trackAt(settledMs);
+  const t = chosenTrack || trackAt(settledMs);
   const totalMsat = tx.amount;
   const pay = payerInfo(tx);
   const plan = computeSplits(t.recipients, Math.floor(totalMsat * (1 - FEE_RESERVE)));
@@ -354,6 +365,16 @@ function setStatus(which, level, text) {
   if (el) { el.className = `dot ${level}`; el.title = `${which}: ${text}`; }
   const t = $(`#st-${which}-text`);
   if (t) t.textContent = text;
+  if (which === 'wallet') {
+    // Loud on the start screen and in the corner, so nobody starts the night with payouts off.
+    const bad = level !== 'ok';
+    for (const id of ['#wallet-warn', '#start-wallet']) {
+      const w = $(id);
+      if (w) { w.textContent = bad ? `⚠ Wallet ${text}. Boosts will NOT be paid out.` : '✓ Wallet connected. Boosts are paid out automatically.'; w.className = bad ? 'bad' : 'good'; }
+    }
+    const row = $('#start-connect-row');
+    if (row) row.hidden = level === 'ok';
+  }
 }
 
 function renderPayouts() {
@@ -384,31 +405,61 @@ function drawQR() {
 // Wiring
 // ============================================================
 let nwc = null;
-let sessionStart = store.get('sessionStart', Date.now());
-store.set('sessionStart', sessionStart);
+let connectedAt = null;   // payments settling after this are paid out automatically
+
+function renderUnpaid() {
+  const rows = [...unpaid.values()].sort((a, b) => b.settled_at - a.settled_at);
+  $('#unpaid-section').hidden = rows.length === 0;
+  const options = tracks.map((t, i) => `<option value="${i}"${i === idx ? ' selected' : ''}>${esc(t.artist)} – ${esc(t.title)}</option>`).join('');
+  $('#unpaid').innerHTML = rows.map((tx) => `
+    <tr data-hash="${esc(tx.payment_hash)}"><td>${new Date(tx.settled_at * 1000).toLocaleString()}</td><td>${fmt(tx.amount / 1000)}</td>
+    <td><select>${options}</select></td>
+    <td><button class="pay-out">Pay out</button> <button class="ghost ignore">Ignore</button></td></tr>`).join('');
+}
+
+$('#unpaid').addEventListener('click', (e) => {
+  const row = e.target.closest('tr');
+  const tx = row && unpaid.get(row.dataset.hash);
+  if (!tx) return;
+  if (e.target.matches('.pay-out')) {
+    const t = tracks[+row.querySelector('select').value];
+    if (!nwc) return alert('Connect the wallet first.');
+    if (!confirm(`Pay ${fmt(tx.amount / 1000)} sats out to "${t.title}" by ${t.artist}?`)) return;
+    handleIncoming(tx, 'manual', t);
+  } else if (e.target.matches('.ignore')) {
+    if (!confirm(`Ignore this ${fmt(tx.amount / 1000)} sat payment? It stays in the wallet.`)) return;
+    processed.add(tx.payment_hash); store.set('processed', [...processed].slice(-500));
+    unpaid.delete(tx.payment_hash); renderUnpaid();
+    log(`ignored ${fmt(tx.amount / 1000)} sats from ${new Date(tx.settled_at * 1000).toLocaleTimeString()} (kept in wallet)`);
+  }
+});
 
 async function connectWallet() {
   const uri = store.get('nwc');
-  if (!uri) { setStatus('wallet', 'err', 'no NWC string'); return; }
+  if (!uri) { setStatus('wallet', 'err', 'not connected yet'); return; }
   try {
+    connectedAt = null;
     nwc = new NWC(uri);
     nwc.subscribeNotifications((n) => {
       if (n.notification_type === 'payment_received' && n.notification?.type !== 'outgoing') handleIncoming(n.notification, 'notify');
     });
     const info = await nwc.request('get_info');
+    connectedAt = Date.now() - 5000;
     const missing = ['pay_keysend', 'pay_invoice', 'list_transactions'].filter((m) => !info.methods?.includes(m));
     log(`wallet connected (${info.alias || 'Alby Hub'})${missing.length ? `; MISSING: ${missing.join(', ')}` : ''}`, missing.length ? 'err' : 'ok');
+    setStatus('wallet', missing.length ? 'warn' : 'ok', 'connected');
     refreshBalance();
-    poll();
+    if (!polling) { polling = true; poll(); }
   } catch (e) {
-    setStatus('wallet', 'err', e.message);
+    setStatus('wallet', 'err', `not connected: ${e.message}`);
     log(`wallet error: ${e.message}`, 'err');
   }
 }
 
+let polling = false;
 async function poll() {
   try {
-    const from = Math.floor(Math.max(sessionStart, Date.now() - CATCHUP_MAX_MS) / 1000);
+    const from = nowSec() - LOOKBACK_SEC;
     const r = await nwc.request('list_transactions', { from, type: 'incoming', limit: 50 });
     for (const tx of (r.transactions || []).reverse()) {
       if (tx.type === 'incoming' && tx.settled_at && tx.state !== 'pending') await handleIncoming(tx, 'poll');
@@ -437,11 +488,17 @@ function wireOperator() {
     if (e.key === ' ') { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
     if (e.key === 'f') document.documentElement.requestFullscreen?.();
   });
-  $('#save-nwc').addEventListener('click', () => {
-    const v = $('#nwc').value.trim();
-    if (!v.startsWith('nostr+walletconnect://')) return alert('That is not an NWC connection string.');
-    store.set('nwc', v); $('#nwc').value = ''; connectWallet();
-  });
+  const saveNwc = (input) => {
+    const v = input.value.trim();
+    if (!v.startsWith('nostr+walletconnect://')) return alert('That is not an NWC connection string. It starts with nostr+walletconnect://');
+    store.set('nwc', v); input.value = '';
+    setStatus('wallet', 'warn', 'connecting…');
+    connectWallet();
+  };
+  $('#save-nwc').addEventListener('click', () => saveNwc($('#nwc')));
+  $('#start-connect').addEventListener('click', () => saveNwc($('#start-nwc')));
+  $('#start-nwc').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveNwc($('#start-nwc')); });
+  $('#op-close').addEventListener('click', () => panel.classList.remove('open'));
   $('#save-nsec').addEventListener('click', () => {
     const v = $('#nsec').value.trim();
     try {
@@ -456,8 +513,7 @@ function wireOperator() {
     store.del('nwc'); store.del('nsec'); location.reload();
   });
   $('#new-session').addEventListener('click', () => {
-    if (!confirm('Start a new session? Payments from before now will be ignored.')) return;
-    sessionStart = Date.now(); store.set('sessionStart', sessionStart);
+    if (!confirm('Clear the payout table? This does not touch the wallet.')) return;
     payouts.length = 0; store.set('payouts', []); renderPayouts();
   });
   $('#vol').value = store.get('vol', 0.35);

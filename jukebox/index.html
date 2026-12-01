@@ -100,10 +100,29 @@
     .ok { color: var(--ok); } .err { color: var(--err); }
     #oplog { list-style: none; font-family: monospace; font-size: 11px; color: var(--muted); max-height: 260px; overflow-y: auto; }
 
-    #start-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: grid; place-items: center; z-index: 20; }
-    #start { background: var(--orange); color: #000; border: 0; border-radius: 12px; padding: 22px 48px;
-             font-size: 28px; font-weight: 800; cursor: pointer; font-family: var(--font); }
-    #start-overlay p { color: var(--muted); text-align: center; margin-top: 16px; }
+    #start-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: grid; place-items: center; z-index: 20; padding: 16px; }
+    .setup { width: min(640px, 100%); background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .setup h2 { font-size: 24px; font-weight: 800; margin-bottom: 18px; }
+    .step { border-top: 1px solid var(--border); padding: 14px 0; }
+    .step-title { font-weight: 700; color: var(--orange); margin-bottom: 6px; }
+    .connect-row { display: flex; gap: 8px; margin-top: 10px; }
+    .connect-row[hidden] { display: none; }
+    .connect-row input { flex: 1; min-width: 0; padding: 10px; background: #0d0d0d; color: var(--text); border: 1px solid var(--border);
+                         border-radius: 8px; font-family: monospace; font-size: 13px; }
+    .connect-row button { background: var(--orange); color: #000; border: 0; border-radius: 8px; padding: 0 18px; font-weight: 700; cursor: pointer; }
+    #start { display: block; width: 100%; margin-top: 10px; background: var(--orange); color: #000; border: 0; border-radius: 12px; padding: 18px;
+             font-size: 24px; font-weight: 800; cursor: pointer; font-family: var(--font); }
+    #start-overlay p { color: var(--muted); }
+    #start-overlay p.bad { color: var(--err); font-weight: 700; }
+    #start-overlay p.good { color: var(--ok); font-weight: 700; }
+    #start-overlay p.small { font-size: 13px; margin-top: 12px; text-align: center; }
+    .op-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .op-head strong { font-size: 16px; }
+    #operator .op-head button { margin-top: 0; }
+    #wallet-warn { position: fixed; top: 0.6vh; right: 6.5vw; font-size: 13px; font-weight: 700; }
+    #wallet-warn.bad { color: var(--err); } #wallet-warn.good { display: none; }
+    #unpaid select { max-width: 190px; background: #0d0d0d; color: var(--text); border: 1px solid var(--border); border-radius: 4px; font-size: 11px; }
+    #unpaid button { margin-top: 0; padding: 4px 8px; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -156,13 +175,15 @@
     <span class="dot off" id="st-boosts" title="boosts"></span>
     <button id="gear" title="Operator panel (O)">⚙</button>
   </div>
+  <div id="wallet-warn"></div>
 
   <aside id="operator">
+    <div class="op-head"><strong>Operator Panel</strong><button class="ghost" id="op-close">✕ Close</button></div>
     <h3>Wallet</h3>
     <div class="kv">Status: <b id="st-wallet-text">not connected</b> · Balance: <b id="balance">?</b></div>
     <input id="nwc" type="password" placeholder="nostr+walletconnect://… (wmbmusic sub-wallet)" autocomplete="off">
     <button id="save-nwc">Save and connect</button>
-    <div class="hint">Stored only in this browser. Use the isolated wmbmusic sub-wallet, never the main wallet or the donation wallet.</div>
+    <div class="hint">Saved only in this browser's local storage on this computer, for this web address; never sent anywhere else. "Forget keys" at the bottom removes it. Use the isolated wmbmusic sub-wallet, never the main wallet or the donation wallet.</div>
 
     <h3>Nostr Boosts</h3>
     <div class="kv">Signer: <b id="st-key-text">checking</b> · Publishing: <b id="st-boosts-text">off</b></div>
@@ -180,6 +201,12 @@
     </div>
     <div class="hint">Keys: O panel · Space pause · ← → skip · F fullscreen</div>
 
+    <div id="unpaid-section" hidden>
+      <h3>Unpaid Payments</h3>
+      <div class="hint">These arrived while the page wasn't connected (or are fee top-ups). Pay each one out to a song, or ignore it to leave it in the wallet.</div>
+      <table><tbody id="unpaid"></tbody></table>
+    </div>
+
     <h3>Payouts</h3>
     <div class="kv" id="totals"></div>
     <table><tbody id="payouts"></tbody></table>
@@ -189,15 +216,31 @@
 
     <h3>Reset</h3>
     <div class="row">
-      <button class="ghost" id="new-session">New session</button>
+      <button class="ghost" id="new-session">Clear payout table</button>
       <button class="ghost" id="forget">Forget keys</button>
     </div>
   </aside>
 
   <div id="start-overlay">
-    <div>
+    <div class="setup">
+      <h2>WMB Jukebox Setup</h2>
+
+      <div class="step">
+        <div class="step-title">1. Connect the music wallet</div>
+        <p id="start-wallet" class="bad">⚠ Wallet not connected yet.</p>
+        <div id="start-connect-row" class="connect-row">
+          <input id="start-nwc" type="password" placeholder="Paste the wmbmusic NWC string (nostr+walletconnect://…)" autocomplete="off">
+          <button id="start-connect">Connect</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">2. Nostr boosts (optional)</div>
+        <p class="muted">Off. To publish each boost from the WMB npub, open the operator panel after starting, add the WMB key and tick the box.</p>
+      </div>
+
       <button id="start">Start the Music</button>
-      <p>Press O at any time for the operator panel.</p>
+      <p class="muted small">Keys are saved only in this browser on this computer. Press O at any time for the operator panel.</p>
     </div>
   </div>
 
