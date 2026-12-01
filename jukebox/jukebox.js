@@ -153,6 +153,11 @@ audio.addEventListener('playing', () => {
   if (!history.length || history[history.length - 1].idx !== idx) history.push({ idx, at: Date.now() });
 });
 audio.addEventListener('ended', () => play(idx + 1));
+const PLAY_ICON = 'M7 4v16l13-8z';
+const PAUSE_ICON = 'M6 4h4v16H6zM14 4h4v16h-4z';
+const syncPlayIcon = () => $('#c-play-icon').setAttribute('d', audio.paused ? PLAY_ICON : PAUSE_ICON);
+audio.addEventListener('play', syncPlayIcon);
+audio.addEventListener('pause', syncPlayIcon);
 audio.addEventListener('error', () => { log(`could not load "${tracks[idx]?.title}", skipping`, 'err'); setTimeout(() => play(idx + 1), 1500); });
 audio.addEventListener('timeupdate', () => {
   if (audio.duration) $('#progress').style.width = `${(audio.currentTime / audio.duration) * 100}%`;
@@ -358,8 +363,9 @@ async function refreshBalance() {
 }
 
 function drawQR() {
+  // All-uppercase content lets the QR use alphanumeric mode: fewer, larger modules, easier to scan off a dim screen.
   const qr = qrcode(0, 'M');
-  qr.addData(`lightning:${LNURL}`);
+  qr.addData(`LIGHTNING:${LNURL}`, 'Alphanumeric');
   qr.make();
   $('#qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
 }
@@ -450,6 +456,9 @@ function wireOperator() {
   $('#btn-prev').addEventListener('click', () => play(idx - 1));
   $('#btn-next').addEventListener('click', () => play(idx + 1));
   $('#btn-pause').addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+  $('#c-prev').addEventListener('click', () => play(idx - 1));
+  $('#c-next').addEventListener('click', () => play(idx + 1));
+  $('#c-play').addEventListener('click', () => (audio.paused ? (audio.src ? audio.play() : play(idx)) : audio.pause()));
   $('#start').addEventListener('click', () => { $('#start-overlay').remove(); play(idx); });
 }
 

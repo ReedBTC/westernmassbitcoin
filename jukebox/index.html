@@ -20,32 +20,43 @@
 
     #bg { position: fixed; inset: -60px; background-size: cover; background-position: center;
           filter: blur(50px) brightness(0.35) saturate(1.2); transition: background-image 1s; }
-    .stage { position: relative; height: 100vh; display: grid; grid-template-columns: auto 1fr auto;
-             align-items: center; gap: 4vw; padding: 5vh 4vw 9vh; }
+    /* Left: now playing. Right: the QR, as large as the screen allows (about half the width). */
+    .stage { position: relative; height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+             gap: 3vw; padding: 4vh 3vw; }
+    .left { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+    .now { display: flex; gap: 2.5vw; align-items: center; margin-top: 2vh; }
 
-    #art { width: 58vh; height: 58vh; object-fit: cover; border-radius: 16px;
+    #art { flex: none; width: 30vh; height: 30vh; object-fit: cover; border-radius: 14px;
            box-shadow: 0 20px 60px rgba(0,0,0,0.6); background: #222; }
     .info { min-width: 0; }
-    .label { color: var(--orange); font-weight: 700; letter-spacing: 0.2em; font-size: 2vh; text-transform: uppercase; }
-    #title { font-size: 7vh; font-weight: 800; line-height: 1.05; margin: 1.5vh 0 1vh;
+    .label { color: var(--orange); font-weight: 700; letter-spacing: 0.2em; font-size: 1.9vh; text-transform: uppercase; }
+    #title { font-size: 5.6vh; font-weight: 800; line-height: 1.05; margin: 1.2vh 0 1vh;
              display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    #artist { font-size: 4vh; font-weight: 600; }
-    #album { font-size: 2.6vh; color: var(--muted); margin-top: 0.8vh; }
-    .bar { height: 6px; background: rgba(255,255,255,0.15); border-radius: 3px; margin: 4vh 0 2vh; overflow: hidden; }
+    #artist { font-size: 3.4vh; font-weight: 600; }
+    #album { font-size: 2.3vh; color: var(--muted); margin-top: 0.6vh; }
+    .bar { height: 6px; background: rgba(255,255,255,0.15); border-radius: 3px; margin: 4vh 0 2.5vh; overflow: hidden; }
     #progress { height: 100%; width: 0; background: var(--orange); transition: width 0.5s linear; }
-    #splits { font-size: 2vh; color: var(--muted); }
-    #next { font-size: 2.2vh; color: var(--dim); margin-top: 1.2vh; }
 
-    .pay { background: #fff; color: #000; border-radius: 20px; padding: 3vh; width: 44vh; text-align: center;
-           box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .controls { display: flex; gap: 1.6vh; align-items: center; }
+    .controls button { width: 6.5vh; height: 6.5vh; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25);
+                       background: rgba(255,255,255,0.08); color: var(--text); cursor: pointer; display: grid; place-items: center; }
+    .controls button:hover { background: rgba(255,255,255,0.18); }
+    .controls button.main { width: 8.5vh; height: 8.5vh; background: var(--orange); border-color: var(--orange); color: #000; }
+    .controls svg { width: 45%; height: 45%; fill: currentColor; }
+
+    #splits { font-size: 2vh; color: var(--muted); margin-top: 3vh; }
+    #next { font-size: 2.1vh; color: var(--dim); margin-top: 1vh; }
+
+    .pay { --q: min(70vh, 46vw); align-self: center; background: #fff; color: #000; border-radius: 20px;
+           padding: 2.5vh; width: calc(var(--q) + 5vh); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
     #qr svg { width: 100%; height: auto; display: block; }
-    .pay h2 { font-size: 3.2vh; font-weight: 800; margin-top: 2vh; }
-    .pay p { font-size: 1.9vh; color: #444; margin-top: 0.8vh; line-height: 1.35; }
-    #ln-address { font-weight: 700; color: #000; font-size: 2vh; margin-top: 1.2vh; word-break: break-all; }
+    .pay h2 { font-size: 3.8vh; font-weight: 800; margin-top: 1.5vh; }
+    .pay p { font-size: 2.1vh; color: #444; margin-top: 0.6vh; line-height: 1.3; }
+    #ln-address { font-weight: 700; color: #000; font-size: 2.4vh; margin-top: 0.8vh; word-break: break-all; }
 
-    .footer { position: fixed; left: 4vw; right: 4vw; bottom: 2.5vh; display: flex; align-items: center; gap: 2vw; }
+    .footer { margin-top: auto; display: flex; align-items: center; gap: 2vw; min-width: 0; }
     .footer img { height: 4.5vh; }
-    #ticker { list-style: none; display: flex; gap: 2.5vw; font-size: 2vh; color: var(--muted); overflow: hidden; white-space: nowrap; flex: 1; }
+    #ticker { list-style: none; display: flex; gap: 2vw; font-size: 2vh; color: var(--muted); overflow: hidden; white-space: nowrap; flex: 1; }
     #ticker li:first-child { color: var(--orange); }
 
     #boost { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.8); opacity: 0;
@@ -63,7 +74,7 @@
     }
 
     /* status dots + gear (small, bottom right) */
-    .status { position: fixed; right: 1.2vw; bottom: 1.2vh; display: flex; gap: 6px; align-items: center; opacity: 0.6; }
+    .status { position: fixed; right: 1.2vw; top: 0.8vh; display: flex; gap: 6px; align-items: center; opacity: 0.6; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dim); }
     .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.err { background: var(--err); } .dot.off { background: var(--dim); }
     #gear { background: none; border: 0; color: var(--dim); font-size: 16px; cursor: pointer; margin-left: 6px; }
@@ -100,16 +111,35 @@
   <audio id="audio" preload="auto"></audio>
 
   <main class="stage">
-    <img id="art" alt="">
-    <section class="info">
-      <div class="label">Now Playing</div>
-      <h1 id="title">Loading…</h1>
-      <div id="artist"></div>
-      <div id="album"></div>
+    <div class="left">
+      <div class="now">
+        <img id="art" alt="">
+        <section class="info">
+          <div class="label">Now Playing</div>
+          <h1 id="title">Loading…</h1>
+          <div id="artist"></div>
+          <div id="album"></div>
+        </section>
+      </div>
       <div class="bar"><div id="progress"></div></div>
+      <div class="controls">
+        <button id="c-prev" title="Previous track (←)" aria-label="Previous track">
+          <svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9 12z"/></svg>
+        </button>
+        <button id="c-play" class="main" title="Play / Pause (Space)" aria-label="Play or pause">
+          <svg viewBox="0 0 24 24"><path id="c-play-icon" d="M7 4v16l13-8z"/></svg>
+        </button>
+        <button id="c-next" title="Next track (→)" aria-label="Next track">
+          <svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l11-7z"/></svg>
+        </button>
+      </div>
       <div id="splits"></div>
       <div id="next"></div>
-    </section>
+      <div class="footer">
+        <img src="../images/wmbm-banner.png" alt="Western Mass Bitcoin Meetup">
+        <ul id="ticker"></ul>
+      </div>
+    </div>
     <aside class="pay">
       <div id="qr"></div>
       <h2>Boost This Song</h2>
@@ -117,11 +147,6 @@
       <div id="ln-address"></div>
     </aside>
   </main>
-
-  <div class="footer">
-    <img src="../images/wmbm-banner.png" alt="Western Mass Bitcoin Meetup">
-    <ul id="ticker"></ul>
-  </div>
 
   <div id="boost"><div class="amt"></div><div class="for"></div><div class="msg"></div></div>
 
