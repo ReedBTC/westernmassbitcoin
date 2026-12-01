@@ -1,0 +1,188 @@
+{
+  "tracks": [
+    {
+      "title": "Om Namah Shivai",
+      "artist": "Dahzen",
+      "album": "Omkar's Voice Novice and the Seven Salutations",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/1f2aeedf-f22e-4656-9411-f504ef31bbe6.jpg",
+      "audio": "https://op3.dev/e,pg=5afb8f0f-f6b2-5c7d-9406-55a8660fbab2/https://d12wklypp119aj.cloudfront.net/track/96804293-b28d-4253-b954-3f345228b95e.mp3",
+      "duration": "00:03:56",
+      "feedUrl": "https://wavlake.com/feed/music/1f2aeedf-f22e-4656-9411-f504ef31bbe6",
+      "feedGuid": "5afb8f0f-f6b2-5c7d-9406-55a8660fbab2",
+      "itemGuid": "96804293-b28d-4253-b954-3f345228b95e",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Dahzen via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "96804293-b28d-4253-b954-3f345228b95e"
+        }
+      ]
+    },
+    {
+      "title": "Fly High Luna Sky (Bonus Hour Meditative Track)",
+      "artist": "ICT - DJ Lexo",
+      "album": "Somehow I'll Remember (Preflight Air Flow)",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/057dadaf-5d20-46ab-a971-8e9c3721a453.jpg",
+      "audio": "https://op3.dev/e,pg=09c89f54-3f32-5dd9-b6bd-f01375c7d883/https://d12wklypp119aj.cloudfront.net/track/145e15fc-5791-4753-a6b3-4ea7d209521e.mp3",
+      "duration": "01:02:29",
+      "feedUrl": "https://wavlake.com/feed/music/057dadaf-5d20-46ab-a971-8e9c3721a453",
+      "feedGuid": "09c89f54-3f32-5dd9-b6bd-f01375c7d883",
+      "itemGuid": "145e15fc-5791-4753-a6b3-4ea7d209521e",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "ICT - DJ Lexo via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "145e15fc-5791-4753-a6b3-4ea7d209521e"
+        }
+      ]
+    },
+    {
+      "title": "Preflight Air Flow, Go!",
+      "artist": "ICT - DJ Lexo",
+      "album": "Somehow I'll Remember (Preflight Air Flow)",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/057dadaf-5d20-46ab-a971-8e9c3721a453.jpg",
+      "audio": "https://op3.dev/e,pg=09c89f54-3f32-5dd9-b6bd-f01375c7d883/https://d12wklypp119aj.cloudfront.net/track/28ccc936-4fb3-45da-a8e9-9e9107ff372e.mp3",
+      "duration": "00:04:00",
+      "feedUrl": "https://wavlake.com/feed/music/057dadaf-5d20-46ab-a971-8e9c3721a453",
+      "feedGuid": "09c89f54-3f32-5dd9-b6bd-f01375c7d883",
+      "itemGuid": "28ccc936-4fb3-45da-a8e9-9e9107ff372e",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "ICT - DJ Lexo via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "28ccc936-4fb3-45da-a8e9-9e9107ff372e"
+        }
+      ]
+    },
+    {
+      "title": "The Prayer of St. Francis",
+      "artist": "Kevin Embleton",
+      "album": "The Prayer of St. Francis",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/3d9e23b0-e723-45b9-9ec1-aa65873afdcf.jpg",
+      "audio": "https://op3.dev/e,pg=37844ae6-7303-53d2-a733-aed9585d253f/https://d12wklypp119aj.cloudfront.net/track/6baa5e31-8fc4-4960-b0d0-98303d6a6ad5.mp3",
+      "duration": "00:03:24",
+      "feedUrl": "https://wavlake.com/feed/music/3d9e23b0-e723-45b9-9ec1-aa65873afdcf",
+      "feedGuid": "37844ae6-7303-53d2-a733-aed9585d253f",
+      "itemGuid": "6baa5e31-8fc4-4960-b0d0-98303d6a6ad5",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "Kevin Embleton via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "6baa5e31-8fc4-4960-b0d0-98303d6a6ad5"
+        }
+      ]
+    },
+    {
+      "title": "Preflight Air Flow, Go",
+      "artist": "ICT - DJ Lexo",
+      "album": "Somehow I'll Remember (Preflight Air Flow)",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/057dadaf-5d20-46ab-a971-8e9c3721a453.jpg",
+      "audio": "https://op3.dev/e,pg=09c89f54-3f32-5dd9-b6bd-f01375c7d883/https://d12wklypp119aj.cloudfront.net/track/cb151f53-fb7f-4914-8aa3-131221689c7e.mp3",
+      "duration": "00:04:00",
+      "feedUrl": "https://wavlake.com/feed/music/057dadaf-5d20-46ab-a971-8e9c3721a453",
+      "feedGuid": "09c89f54-3f32-5dd9-b6bd-f01375c7d883",
+      "itemGuid": "cb151f53-fb7f-4914-8aa3-131221689c7e",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "ICT - DJ Lexo via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "cb151f53-fb7f-4914-8aa3-131221689c7e"
+        }
+      ]
+    },
+    {
+      "title": "Better Off",
+      "artist": "James M Carson",
+      "album": "It Starts With A Shaker...",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/87ef98af-1e18-4a01-b2b6-1a897961cecd.jpg",
+      "audio": "https://op3.dev/e,pg=07075729-f3a5-55f2-b89a-02d07ab6fa81/https://d12wklypp119aj.cloudfront.net/track/ff57a9a3-9140-4583-b1ec-241fbf966977.mp3",
+      "duration": "00:04:56",
+      "feedUrl": "https://wavlake.com/feed/music/87ef98af-1e18-4a01-b2b6-1a897961cecd",
+      "feedGuid": "07075729-f3a5-55f2-b89a-02d07ab6fa81",
+      "itemGuid": "ff57a9a3-9140-4583-b1ec-241fbf966977",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "James M Carson via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "ff57a9a3-9140-4583-b1ec-241fbf966977"
+        }
+      ]
+    },
+    {
+      "title": "Another Full Mission Chopped & Screwed",
+      "artist": "ICT - DJ Lexo",
+      "album": "Here We Go On Another Mission",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/77bae331-ba4d-44c3-b7c6-d0c24470712d.jpg",
+      "audio": "https://op3.dev/e,pg=9e692161-a884-5de9-8402-199e6dbaa3d6/https://d12wklypp119aj.cloudfront.net/track/6f6c6df6-3146-4874-b172-aac44c004e39.mp3",
+      "duration": "00:31:12",
+      "feedUrl": "https://wavlake.com/feed/music/77bae331-ba4d-44c3-b7c6-d0c24470712d",
+      "feedGuid": "9e692161-a884-5de9-8402-199e6dbaa3d6",
+      "itemGuid": "6f6c6df6-3146-4874-b172-aac44c004e39",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "ICT - DJ Lexo via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "6f6c6df6-3146-4874-b172-aac44c004e39"
+        }
+      ]
+    },
+    {
+      "title": "Trippy Nights",
+      "artist": "ICT - DJ Lexo",
+      "album": "Airbrush Mixed ArtMusic",
+      "art": "https://d12wklypp119aj.cloudfront.net/image/4a0d784f-70bd-4cba-bc39-cd6a498dfa2a.jpg",
+      "audio": "https://op3.dev/e,pg=c9539af3-5564-51c1-93ea-8cbbcfbc2a3b/https://d12wklypp119aj.cloudfront.net/track/02bb8849-2804-444b-b970-1a53ec62782c.mp3",
+      "duration": "00:04:29",
+      "feedUrl": "https://wavlake.com/feed/music/4a0d784f-70bd-4cba-bc39-cd6a498dfa2a",
+      "feedGuid": "c9539af3-5564-51c1-93ea-8cbbcfbc2a3b",
+      "itemGuid": "02bb8849-2804-444b-b970-1a53ec62782c",
+      "valueLevel": "item",
+      "recipients": [
+        {
+          "name": "ICT - DJ Lexo via Wavlake",
+          "type": "node",
+          "address": "02682b7c86f474d082fa9d274c3751291225448468691784c6f112187de975a8c2",
+          "split": 100.0,
+          "fee": false,
+          "customKey": "16180339",
+          "customValue": "02bb8849-2804-444b-b970-1a53ec62782c"
+        }
+      ]
+    }
+  ]
+}
