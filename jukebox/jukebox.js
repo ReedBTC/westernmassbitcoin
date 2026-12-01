@@ -290,14 +290,24 @@ async function handleIncoming(tx, source) {
 // ============================================================
 const boostPool = new SimplePool();
 
-async function signer() {
-  if (window.nostr && (await window.nostr.getPublicKey().catch(() => null)) === WMB_PUBKEY) {
-    return (ev) => window.nostr.signEvent(ev);
-  }
+/**
+ * The WMB signer: a pasted WMB nsec first, else a browser extension that is on the WMB account.
+ * The extension is only asked when boosts are switched on, so loading the page never prompts.
+ */
+let extWarned = false;
+async function signer({ askExtension = store.get('boostsOn', false) } = {}) {
   const nsec = store.get('nsec');
   if (nsec) {
     const sk = nip19.decode(nsec).data;
     if (getPublicKey(sk) === WMB_PUBKEY) return async (ev) => finalizeEvent(ev, sk);
+  }
+  if (askExtension && window.nostr) {
+    const pk = await window.nostr.getPublicKey().catch(() => null);
+    if (pk === WMB_PUBKEY) return (ev) => window.nostr.signEvent(ev);
+    if (pk && !extWarned) {
+      extWarned = true;
+      log(`the Nostr extension is on ${nip19.npubEncode(pk).slice(0, 16)}…, not the WMB npub; switch accounts or paste the WMB nsec`, 'err');
+    }
   }
   return null;
 }
@@ -408,9 +418,9 @@ async function poll() {
 }
 
 async function refreshKeyStatus() {
-  const sign = await signer();
-  setStatus('key', sign ? 'ok' : 'warn', sign ? 'WMB key ready' : 'no WMB key');
   const on = store.get('boostsOn', false);
+  const sign = await signer();
+  setStatus('key', sign ? 'ok' : on ? 'err' : 'off', sign ? 'WMB key ready' : on ? 'no WMB key' : 'not needed while boosts are off');
   $('#boosts-on').checked = on;
   setStatus('boosts', on ? (sign ? 'ok' : 'err') : 'off', on ? 'publishing' : 'off');
 }
