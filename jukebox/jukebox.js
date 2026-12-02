@@ -8,8 +8,11 @@
    splits are paid out from the sub-wallet. Optionally, each one
    is published to Nostr as a NIP-73 boost signed by the WMB npub.
 
-   No server. Keys are pasted into the operator panel on the
-   laptop and kept in this browser's localStorage only.
+   Setup (the opening screen) takes three things, all required:
+   the playlist feed URL (e.g. BoostMeBuddy), the wmbmusic NWC
+   string and the WMB nsec. They are kept in this browser's
+   localStorage only. The only server piece is /api/feed, a feed
+   fetcher for hosts without CORS (functions/api/feed.js).
    ============================================================ */
 
 import {
@@ -21,6 +24,7 @@ import {
 } from 'https://esm.sh/nostr-tools@2.7.2';
 import * as nip44 from 'https://esm.sh/nostr-tools@2.7.2/nip44';
 import qrcode from 'https://esm.sh/qrcode-generator@1.4.4';
+import { resolvePlaylist } from './feeds.js';
 
 // ---------------- config ----------------
 const LN_ADDRESS = 'wmbmusic@getalby.com';
@@ -132,13 +136,39 @@ let idx = store.get('idx', 0);
 const history = [];            // [{idx, at}] when each track started playing
 const audio = $('#audio');
 
-async function loadPlaylist() {
-  const res = await fetch('playlist.json', { cache: 'no-store' });
-  tracks = (await res.json()).tracks.filter((t) => t.audio);
+/** Load the playlist feed; falls back to the last good copy of the same feed if it can't be fetched. */
+async function loadPlaylist(url) {
+  const status = (msg, cls) => { const el = $('#setup-playlist-status'); el.textContent = msg; el.className = cls || ''; };
+  status('Loading…');
+  $('#setup-playlist-problems').innerHTML = '';
+  let result;
+  try {
+    result = await resolvePlaylist(url, (n, total) => status(`Loading songs ${n}/${total}…`));
+    if (!result.tracks.length) throw new Error('no playable songs found in that feed');
+    store.set('playlistCache', { url, ...result, at: Date.now() });
+  } catch (e) {
+    const cache = store.get('playlistCache');
+    if (cache?.url !== url) { status(`✗ ${e.message}`, 'bad'); log(`playlist error: ${e.message}`, 'err'); playlistOk = false; updateStart(); return; }
+    result = cache;
+    result.problems = [`Couldn't refresh the feed (${e.message}); using the copy loaded ${new Date(cache.at).toLocaleString()}.`, ...(cache.problems || [])];
+  }
+  if (store.get('playlistUrl') !== url) { idx = 0; store.set('idx', 0); }
+  store.set('playlistUrl', url);
+  tracks = result.tracks;
   if (idx >= tracks.length) idx = 0;
+  playlistOk = true;
+  status(`✓ ${result.title}: ${tracks.length} songs`, 'good');
+  $('#setup-playlist-problems').innerHTML = result.problems.map((p) => `<li>${esc(p)}</li>`).join('');
+  $('#pl-title').textContent = `${result.title} (${tracks.length} songs)`;
+  log(`playlist loaded: ${result.title}, ${tracks.length} songs${result.problems.length ? `, ${result.problems.length} warnings` : ''}`, 'ok');
+  for (const p of result.problems) log(`  ${p}`, 'err');
+  render();
+  renderUnpaid();
+  updateStart();
 }
 
 function play(i) {
+  if (!tracks.length) return;
   idx = (i + tracks.length) % tracks.length;
   store.set('idx', idx);
   const t = tracks[idx];
@@ -174,6 +204,7 @@ function trackAt(ms) {
 
 function render() {
   const t = tracks[idx];
+  if (!t) return;
   const n = tracks[(idx + 1) % tracks.length];
   $('#art').src = t.art || '';
   $('#bg').style.backgroundImage = t.art ? `url("${t.art}")` : 'none';
@@ -265,7 +296,7 @@ async function handleIncoming(tx, source, chosenTrack = null) {
   const hash = tx.payment_hash;
   if (!hash || processed.has(hash)) return;
   const settledMs = (tx.settled_at || nowSec()) * 1000;
-  if (!chosenTrack && (connectedAt === null || settledMs < connectedAt)) {
+  if (!chosenTrack && (connectedAt === null || settledMs < connectedAt || !tracks.length)) {
     if (!unpaid.has(hash)) { unpaid.set(hash, tx); renderUnpaid(); }
     return;
   }
@@ -301,26 +332,16 @@ async function handleIncoming(tx, source, chosenTrack = null) {
 // ============================================================
 const boostPool = new SimplePool();
 
-/**
- * The WMB signer: a pasted WMB nsec first, else a browser extension that is on the WMB account.
- * The extension is only asked when boosts are switched on, so loading the page never prompts.
- */
-let extWarned = false;
-async function signer({ askExtension = store.get('boostsOn', false) } = {}) {
-  const nsec = store.get('nsec');
-  if (nsec) {
+/** The WMB signer, from the nsec entered at setup (checked to be the WMB npub). */
+function wmbSecretKey(nsec = store.get('nsec')) {
+  try {
     const sk = nip19.decode(nsec).data;
-    if (getPublicKey(sk) === WMB_PUBKEY) return async (ev) => finalizeEvent(ev, sk);
-  }
-  if (askExtension && window.nostr) {
-    const pk = await window.nostr.getPublicKey().catch(() => null);
-    if (pk === WMB_PUBKEY) return (ev) => window.nostr.signEvent(ev);
-    if (pk && !extWarned) {
-      extWarned = true;
-      log(`the Nostr extension is on ${nip19.npubEncode(pk).slice(0, 16)}…, not the WMB npub; switch accounts or paste the WMB nsec`, 'err');
-    }
-  }
-  return null;
+    return getPublicKey(sk) === WMB_PUBKEY ? sk : null;
+  } catch { return null; }
+}
+async function signer() {
+  const sk = wmbSecretKey();
+  return sk ? async (ev) => finalizeEvent(ev, sk) : null;
 }
 
 async function publishBoost(t, totalMsat, comment) {
@@ -372,8 +393,8 @@ function setStatus(which, level, text) {
       const w = $(id);
       if (w) { w.textContent = bad ? `⚠ Wallet ${text}. Boosts will NOT be paid out.` : '✓ Wallet connected. Boosts are paid out automatically.'; w.className = bad ? 'bad' : 'good'; }
     }
-    const row = $('#start-connect-row');
-    if (row) row.hidden = level === 'ok';
+    walletOk = level === 'ok';
+    updateStart();
   }
 }
 
@@ -470,11 +491,25 @@ async function poll() {
 
 async function refreshKeyStatus() {
   const on = store.get('boostsOn', false);
-  const sign = await signer();
-  setStatus('key', sign ? 'ok' : on ? 'err' : 'off', sign ? 'WMB key ready' : on ? 'no WMB key' : 'not needed while boosts are off');
+  keyOk = !!wmbSecretKey();
+  setStatus('key', keyOk ? 'ok' : 'err', keyOk ? 'WMB key saved' : 'no WMB key');
+  const ks = $('#setup-nsec-status');
+  ks.textContent = keyOk ? `✓ WMB key saved (${WMB_NPUB.slice(0, 16)}…)` : 'Not entered yet.';
+  ks.className = keyOk ? 'good' : 'bad';
   $('#boosts-on').checked = on;
-  setStatus('boosts', on ? (sign ? 'ok' : 'err') : 'off', on ? 'publishing' : 'off');
+  $('#setup-boosts').checked = on;
+  setStatus('boosts', on ? (keyOk ? 'ok' : 'err') : 'off', on ? 'publishing' : 'off');
+  updateStart();
 }
+
+let playlistOk = false, walletOk = false, keyOk = false;
+function updateStart() {
+  const missing = [!playlistOk && 'the playlist', !walletOk && 'the wallet', !keyOk && 'the WMB key'].filter(Boolean);
+  const btn = $('#start');
+  btn.disabled = missing.length > 0;
+  btn.textContent = missing.length ? `Still needed: ${missing.join(', ')}` : (started ? 'Back to the Music' : 'Start the Music');
+}
+let started = false;
 
 function wireOperator() {
   const panel = $('#operator');
@@ -495,22 +530,31 @@ function wireOperator() {
     setStatus('wallet', 'warn', 'connecting…');
     connectWallet();
   };
-  $('#save-nwc').addEventListener('click', () => saveNwc($('#nwc')));
-  $('#start-connect').addEventListener('click', () => saveNwc($('#start-nwc')));
-  $('#start-nwc').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveNwc($('#start-nwc')); });
+  const saveNsec = () => {
+    const v = $('#setup-nsec').value.trim();
+    if (!v.startsWith('nsec1')) return alert('That is not an nsec. It starts with nsec1');
+    if (!wmbSecretKey(v)) return alert('That nsec is not the WMB npub. Use the Western Mass Bitcoin Meetup key.');
+    store.set('nsec', v); $('#setup-nsec').value = ''; refreshKeyStatus();
+  };
+  const loadFromInput = () => {
+    const v = $('#setup-playlist').value.trim();
+    try { if (!/^https:\/\//.test(v)) throw 0; new URL(v); } catch { return alert('Paste the playlist feed address, starting with https://'); }
+    loadPlaylist(v);
+  };
+  const onEnter = (sel, fn) => $(sel).addEventListener('keydown', (e) => { if (e.key === 'Enter') fn(); });
+  $('#setup-load').addEventListener('click', loadFromInput); onEnter('#setup-playlist', loadFromInput);
+  $('#setup-connect').addEventListener('click', () => saveNwc($('#setup-nwc'))); onEnter('#setup-nwc', () => saveNwc($('#setup-nwc')));
+  $('#setup-save-nsec').addEventListener('click', saveNsec); onEnter('#setup-nsec', saveNsec);
   $('#op-close').addEventListener('click', () => panel.classList.remove('open'));
-  $('#save-nsec').addEventListener('click', () => {
-    const v = $('#nsec').value.trim();
-    try {
-      const sk = nip19.decode(v).data;
-      if (getPublicKey(sk) !== WMB_PUBKEY) return alert('That nsec is not the WMB npub.');
-      store.set('nsec', v); $('#nsec').value = ''; refreshKeyStatus();
-    } catch { alert('Not a valid nsec.'); }
-  });
-  $('#boosts-on').addEventListener('change', (e) => { store.set('boostsOn', e.target.checked); refreshKeyStatus(); });
+  $('#open-setup').addEventListener('click', () => { panel.classList.remove('open'); $('#start-overlay').hidden = false; });
+  $('#reload-playlist').addEventListener('click', () => store.get('playlistUrl') && loadPlaylist(store.get('playlistUrl')));
+  const setBoosts = (on) => { store.set('boostsOn', on); refreshKeyStatus(); };
+  $('#boosts-on').addEventListener('change', (e) => setBoosts(e.target.checked));
+  $('#setup-boosts').addEventListener('change', (e) => setBoosts(e.target.checked));
   $('#forget').addEventListener('click', () => {
-    if (!confirm('Remove the NWC string and nsec from this browser?')) return;
-    store.del('nwc'); store.del('nsec'); location.reload();
+    if (!confirm('Remove the NWC string, the WMB nsec and the playlist from this browser?')) return;
+    for (const k of ['nwc', 'nsec', 'playlistUrl', 'playlistCache', 'boostsOn']) store.del(k);
+    location.reload();
   });
   $('#new-session').addEventListener('click', () => {
     if (!confirm('Clear the payout table? This does not touch the wallet.')) return;
@@ -525,17 +569,25 @@ function wireOperator() {
   $('#c-prev').addEventListener('click', () => play(idx - 1));
   $('#c-next').addEventListener('click', () => play(idx + 1));
   $('#c-play').addEventListener('click', () => (audio.paused ? (audio.src ? audio.play() : play(idx)) : audio.pause()));
-  $('#start').addEventListener('click', () => { $('#start-overlay').remove(); play(idx); });
+  $('#start').addEventListener('click', () => {
+    $('#start-overlay').hidden = true;
+    if (!started || !audio.src) play(idx);
+    started = true; updateStart();
+  });
 }
 
 drawQR();
 $('#ln-address').textContent = LN_ADDRESS;
-await loadPlaylist();
-render();
 renderPayouts();
 wireOperator();
 refreshKeyStatus();
 connectWallet();
+if (store.get('playlistUrl')) {
+  $('#setup-playlist').value = store.get('playlistUrl');
+  loadPlaylist(store.get('playlistUrl'));
+}
+if (store.get('nwc')) $('#setup-nwc').placeholder = 'Saved. Paste a new string only to replace it.';
+if (store.get('nsec')) $('#setup-nsec').placeholder = 'Saved. Paste a new nsec only to replace it.';
 
 // exposed for testing from the console
 window.jukebox = { computeSplits, trackAt, tracks: () => tracks, handleIncoming, history, _useWallet: (w) => { nwc = w; } };
