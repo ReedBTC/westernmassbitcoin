@@ -34,7 +34,7 @@ const WMB_NPUB = 'npub1ynn5qnnc95qaqjejrtyazfdgutlxvme3djywe6s9wg76k68s37sqsl2qf
 const WMB_PUBKEY = nip19.decode(WMB_NPUB).data;
 const SENDER_NAME = 'Western Mass Bitcoin Meetup';
 const APP_NAME = 'WMB Jukebox';
-const DEFAULT_BOOST_TEXT = 'Boosted at the Western Mass Bitcoin Meetup.';
+const BOOST_TAGLINE = 'Boosted at the Western Mass Bitcoin Meetup';
 // OnlyBoosts' own publish set plus the WMB outbox relays that accept writes.
 const BOOST_RELAYS = [
   'wss://nos.lol', 'wss://relay.ditto.pub', 'wss://relay.mostr.pub',
@@ -319,7 +319,7 @@ async function handleIncoming(tx, source, chosenTrack = null) {
   if (!plan.length) log('  nothing paid out (no value block, or amount too small)', 'err');
 
   let boost = null;
-  if (store.get('boostsOn', false)) boost = await publishBoost(t, totalMsat, pay.comment);
+  if (store.get('boostsOn', false)) boost = await publishBoost(t, totalMsat, pay.comment, results);
 
   payouts.unshift({ at: settledMs, hash, sats: totalMsat / 1000, title: t.title, artist: t.artist, comment: pay.comment, results, boost });
   store.set('payouts', payouts.slice(0, 300));
@@ -344,18 +344,41 @@ async function signer() {
   return sk ? async (ev) => finalizeEvent(ev, sk) : null;
 }
 
-async function publishBoost(t, totalMsat, comment) {
+/** BoostMeBuddy song page. The ?podcast= form is what BMB itself uses, and OnlyBoosts hides it as a listen link. */
+const bmbLink = (t) => `https://www.boostmebuddy.com/?podcast=${encodeURIComponent(t.feedGuid)}&episode=${encodeURIComponent(t.itemGuid)}`;
+
+/**
+ * Note layout (checked with OnlyBoosts' display code; OB shows the comment, amount and tagline lines):
+ *   <attendee comment>            (only if they left one)
+ *
+ *   ⚡ 1,000 sats • Song by Artist
+ *   Boosted at the Western Mass Bitcoin Meetup
+ *   https://www.boostmebuddy.com/?podcast=…&episode=…
+ * The figure matches the amount tag. If some splits failed, both state only what actually reached the artists.
+ */
+async function publishBoost(t, totalMsat, comment, results = []) {
   if (!t.feedGuid || !t.itemGuid) { log('  boost skipped: track has no feed/item GUID', 'err'); return null; }
+  const failed = results.filter((r) => !r.ok).length;
+  const landedMsat = failed ? results.filter((r) => r.ok).reduce((a, r) => a + r.sats * 1000, 0) : totalMsat;
+  if (!landedMsat) { log('  boost skipped: nothing reached the artists', 'err'); return null; }
   const sign = await signer();
   if (!sign) { log('  boost skipped: no WMB key available', 'err'); return null; }
+  const link = bmbLink(t);
+  const lines = [
+    ...(comment ? [comment, ''] : []),
+    `⚡ ${fmt(Math.round(landedMsat / 1000))} sats • ${t.title} by ${t.artist}`,
+    BOOST_TAGLINE,
+    link,
+  ];
   const ev = await sign({
     kind: 1,
     created_at: nowSec(),
-    content: comment || DEFAULT_BOOST_TEXT,
+    content: lines.join('\n'),
     tags: [
       ['i', `podcast:guid:${t.feedGuid}`, t.feedUrl], ['k', 'podcast:guid'],
       ['i', `podcast:item:guid:${t.itemGuid}`], ['k', 'podcast:item:guid'],
-      ['amount', String(totalMsat)],
+      ['r', link],
+      ['amount', String(landedMsat)],
       ['t', 'boostagram'], ['t', 'value4value'],
       ['client', APP_NAME],
     ],
